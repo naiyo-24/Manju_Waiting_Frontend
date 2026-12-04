@@ -81,7 +81,7 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
         .toList();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: const Color(0xFFEAF5EC),
       body: SafeArea(
         child: Column(
           children: [
