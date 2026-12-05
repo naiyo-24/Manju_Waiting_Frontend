@@ -21,7 +21,7 @@ class MarqueeTickerBar extends StatefulWidget {
     required this.items,
     required this.pillColor,
     this.backgroundColor = Colors.white,
-    this.height = 46,
+    this.height = 54,
   });
 
   @override
@@ -63,28 +63,32 @@ class _MarqueeTickerBarState extends State<MarqueeTickerBar> {
 
   @override
   Widget build(BuildContext context) {
+    final scale = (MediaQuery.sizeOf(context).width / 960).clamp(0.95, 1.8);
     // Duplicate items to create a seamless continuous loop.
     final repeatedItems = [...widget.items, ...widget.items, ...widget.items];
 
     return Container(
-      height: widget.height,
+      height: widget.height * scale,
       width: double.infinity,
       color: widget.backgroundColor,
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: EdgeInsets.symmetric(vertical: 6 * scale),
       child: ListView.separated(
         controller: _scrollController,
         scrollDirection: Axis.horizontal,
         physics: const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: EdgeInsets.symmetric(horizontal: 12 * scale),
         itemCount: repeatedItems.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 10),
+        separatorBuilder: (_, _) => SizedBox(width: 12 * scale),
         itemBuilder: (context, index) {
           final item = repeatedItems[index];
           return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            padding: EdgeInsets.symmetric(
+              horizontal: 16 * scale,
+              vertical: 6 * scale,
+            ),
             decoration: BoxDecoration(
               color: widget.pillColor,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(8 * scale),
               boxShadow: const [
                 BoxShadow(
                   color: Color(0x14000000),
@@ -96,13 +100,13 @@ class _MarqueeTickerBarState extends State<MarqueeTickerBar> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(item.icon, color: Colors.white, size: 15),
-                const SizedBox(width: 6),
+                Icon(item.icon, color: Colors.white, size: 18 * scale),
+                SizedBox(width: 8 * scale),
                 Text(
                   item.label,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 14 * scale,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.3,
                   ),

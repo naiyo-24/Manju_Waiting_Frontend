@@ -75,6 +75,7 @@ class _ClinicIntroLoaderState extends State<ClinicIntroLoader>
       padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
       child: LayoutBuilder(
         builder: (context, constraints) {
+          final scale = (constraints.maxWidth / 1100).clamp(0.75, 1.8);
           return SingleChildScrollView(
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: constraints.maxHeight),
@@ -98,12 +99,12 @@ class _ClinicIntroLoaderState extends State<ClinicIntroLoader>
               _logoFade,
               Image.asset(
                 'assets/images/manju_logo.png',
-                height: 230,
+                height: 230 * scale,
                 fit: BoxFit.contain,
               ),
             ),
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: 14 * scale),
           AnimatedBuilder(
             animation: _titleTypeCount,
             builder: (context, _) {
@@ -112,7 +113,7 @@ class _ClinicIntroLoaderState extends State<ClinicIntroLoader>
                 typedText,
                 textAlign: TextAlign.center,
                 style: GoogleFonts.robotoSlab(
-                  fontSize: 48,
+                  fontSize: 48 * scale,
                   fontWeight: FontWeight.w800,
                   color: AppColors.darkCharcoal,
                   letterSpacing: 0.5,

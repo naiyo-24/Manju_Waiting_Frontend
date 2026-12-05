@@ -77,13 +77,14 @@ class OutdoorState {
 
 /// Business logic notifier for the Outdoor screen.
 class OutdoorNotifier extends Notifier<OutdoorState> {
-  static String get _baseUrl {
-    final envUrl = (dotenv.env['BASE_URL'] ?? '').trim().replaceAll(
+  static String get _rootUrl {
+    return (dotenv.env['BASE_URL'] ?? '').trim().replaceAll(
       RegExp(r'/+$'),
       '',
     );
-    return '$envUrl/api/indoor';
   }
+
+  static String get _baseUrl => '$_rootUrl/api/indoor';
 
   @override
   OutdoorState build() {
@@ -167,13 +168,44 @@ class OutdoorNotifier extends Notifier<OutdoorState> {
     state = state.copyWith(isAutoRotating: !state.isAutoRotating);
   }
 
+  Future<String?> _fetchAdminToken() async {
+    final email = (dotenv.env['ADMIN_EMAIL'] ?? '').trim();
+    final password = (dotenv.env['ADMIN_PASSWORD'] ?? '').trim();
+    if (email.isEmpty || password.isEmpty) return null;
+
+    final response = await http
+        .post(
+          Uri.parse('$_rootUrl/api/auth/admin-login'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({'email': email, 'password': password}),
+        )
+        .timeout(const Duration(seconds: 10));
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      return (data['access_token'] ?? data['token'])?.toString();
+    }
+    return null;
+  }
+
   /// Fetches doctors, categories, and lab tests from the backend API.
   Future<void> refreshDoctorsFromBackend() async {
     try {
+      final token = await _fetchAdminToken();
+      final headers = <String, String>{
+        if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+      };
+
       final responses = await Future.wait([
-        http.get(Uri.parse('$_baseUrl/doctors')).timeout(const Duration(seconds: 10)),
-        http.get(Uri.parse('$_baseUrl/categories')).timeout(const Duration(seconds: 10)),
-        http.get(Uri.parse('$_baseUrl/lab-tests')).timeout(const Duration(seconds: 10)),
+        http
+            .get(Uri.parse('$_baseUrl/doctors'), headers: headers)
+            .timeout(const Duration(seconds: 10)),
+        http
+            .get(Uri.parse('$_baseUrl/categories'), headers: headers)
+            .timeout(const Duration(seconds: 10)),
+        http
+            .get(Uri.parse('$_baseUrl/lab-tests'), headers: headers)
+            .timeout(const Duration(seconds: 10)),
       ]);
 
       List<DoctorModel>? fetchedDoctors;

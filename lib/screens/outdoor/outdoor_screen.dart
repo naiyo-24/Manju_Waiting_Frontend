@@ -45,8 +45,20 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
       final state = ref.read(outdoorProvider);
       if (state.isAutoRotating) {
         final notifier = ref.read(outdoorProvider.notifier);
+        final completedFullCycle = state.doctors.isNotEmpty &&
+            state.isBengali &&
+            state.currentDoctorIndex == state.doctors.length - 1;
         notifier.nextDoctor();
         notifier.nextLabTest();
+        if (completedFullCycle) {
+          notifier.refreshDoctorsFromBackend();
+          _introTimer?.cancel();
+          setState(() => _showIntro = true);
+          _introTimer = Timer(const Duration(seconds: 6), () {
+            if (!mounted) return;
+            setState(() => _showIntro = false);
+          });
+        }
       }
     });
 
