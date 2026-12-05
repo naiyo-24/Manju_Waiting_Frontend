@@ -407,7 +407,7 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
       child: (diseaseUrl != null && diseaseUrl.isNotEmpty)
           ? Image.network(
               diseaseUrl,
-              fit: BoxFit.contain,
+              fit: BoxFit.cover,
               errorBuilder: (_, _, _) => _buildDiseaseFallback(),
             )
           : _buildDiseaseFallback(),
