@@ -30,6 +30,11 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
   @override
   void initState() {
     super.initState();
+    Future.microtask(() {
+      if (!mounted) return;
+      ref.read(outdoorProvider.notifier).refreshDoctorsFromBackend();
+    });
+
     _introTimer = Timer(const Duration(seconds: 6), () {
       if (!mounted) return;
       setState(() => _showIntro = false);
@@ -109,7 +114,9 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                       child: ScaleTransition(scale: scale, child: child),
                     );
                   },
-                  child: _showIntro
+                  child: (_showIntro ||
+                          state.currentDoctor == null ||
+                          state.currentLabTest == null)
                       ? const ClinicIntroLoader(key: ValueKey('intro'))
                       : KeyedSubtree(
                           key: const ValueKey('main'),
@@ -130,7 +137,7 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                           Expanded(
                             flex: 5,
                             child: DoctorShowcaseCard(
-                              doctor: state.currentDoctor,
+                              doctor: state.currentDoctor!,
                               isBengali: state.isBengali,
                               totalDoctors: state.doctors.length,
                               currentIndex: state.currentDoctorIndex,
@@ -142,7 +149,7 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                             flex: 2,
                             child: LabTestsCard(
                               labTests: state.labTests,
-                              labTest: state.currentLabTest,
+                              labTest: state.currentLabTest!,
                               isBengali: _isSidePanelBengali,
                               totalLabTests: state.labTests.length,
                               currentIndex: state.currentLabTestIndex,
@@ -169,7 +176,7 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                           SizedBox(
                             height: 440,
                             child: DoctorShowcaseCard(
-                              doctor: state.currentDoctor,
+                              doctor: state.currentDoctor!,
                               isBengali: state.isBengali,
                               totalDoctors: state.doctors.length,
                               currentIndex: state.currentDoctorIndex,
@@ -181,7 +188,7 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                             height: 320,
                             child: LabTestsCard(
                               labTests: state.labTests,
-                              labTest: state.currentLabTest,
+                              labTest: state.currentLabTest!,
                               isBengali: _isSidePanelBengali,
                               totalLabTests: state.labTests.length,
                               currentIndex: state.currentLabTestIndex,
