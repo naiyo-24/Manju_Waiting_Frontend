@@ -4,18 +4,22 @@ import 'package:flutter/material.dart';
 class ClinicCategoryModel {
   final String id;
   final String title;
+  final String titleEn;
   final IconData icon;
 
   const ClinicCategoryModel({
     required this.id,
     required this.title,
+    required this.titleEn,
     required this.icon,
   });
 
   factory ClinicCategoryModel.fromJson(Map<String, dynamic> json) {
+    final title = (json['title'] ?? '').toString();
     return ClinicCategoryModel(
       id: (json['id'] ?? '').toString(),
-      title: (json['title'] ?? '').toString(),
+      title: title,
+      titleEn: (json['titleEn'] ?? title).toString(),
       icon: Icons.local_hospital_rounded,
     );
   }

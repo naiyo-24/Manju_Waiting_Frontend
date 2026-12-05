@@ -76,7 +76,7 @@ class OutdoorState {
 
 /// Business logic notifier for the Outdoor screen.
 class OutdoorNotifier extends Notifier<OutdoorState> {
-  static const String _baseUrl = 'http://192.168.0.233:8000/api/outdoor';
+  static const String _baseUrl = 'http://192.168.0.233:8000/api/indoor';
 
   @override
   OutdoorState build() {

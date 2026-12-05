@@ -78,11 +78,21 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
     final notifier = ref.read(outdoorProvider.notifier);
 
     final categoryItems = state.categories
-        .map((c) => TickerItem(label: c.title, icon: c.icon))
+        .map(
+          (c) => TickerItem(
+            label: _isSidePanelBengali ? c.title : c.titleEn,
+            icon: c.icon,
+          ),
+        )
         .toList();
 
     final labTestItems = state.labTests
-        .map((t) => TickerItem(label: t.nameEn, icon: t.icon))
+        .map(
+          (t) => TickerItem(
+            label: _isSidePanelBengali ? t.name : t.nameEn,
+            icon: t.icon,
+          ),
+        )
         .toList();
 
     return Scaffold(

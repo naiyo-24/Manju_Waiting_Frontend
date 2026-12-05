@@ -87,7 +87,7 @@ class _DepartmentsCardState extends State<DepartmentsCard> {
   @override
   Widget build(BuildContext context) {
     final backendItems = widget.categories
-        .map((c) => c.title.trim())
+        .map((c) => (widget.isBengali ? c.title : c.titleEn).trim())
         .where((title) => title.isNotEmpty)
         .toList();
     final items = backendItems.isNotEmpty

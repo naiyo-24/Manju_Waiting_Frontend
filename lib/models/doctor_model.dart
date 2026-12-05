@@ -74,8 +74,18 @@ class DoctorModel {
       scheduleDayEn: (json['scheduleDayEn'] ?? scheduleDay).toString(),
       scheduleTimeEn: (json['scheduleTimeEn'] ?? scheduleTime).toString(),
       addressEn: (json['addressEn'] ?? address).toString(),
-      imageUrl: json['imageUrl']?.toString(),
-      diseaseImageUrl: json['diseaseImageUrl']?.toString(),
+      imageUrl: _resolveMediaUrl(json['imageUrl']),
+      diseaseImageUrl: _resolveMediaUrl(json['diseaseImageUrl']),
     );
+  }
+
+  static String? _resolveMediaUrl(dynamic raw) {
+    final value = raw?.toString().trim();
+    if (value == null || value.isEmpty) return null;
+    if (value.startsWith('http://') || value.startsWith('https://')) {
+      return value;
+    }
+    final path = value.startsWith('/') ? value : '/$value';
+    return 'http://192.168.0.233:8000$path';
   }
 }
