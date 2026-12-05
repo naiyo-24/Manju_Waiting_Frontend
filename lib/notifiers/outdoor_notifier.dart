@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import '../models/clinic_service_model.dart';
@@ -76,7 +77,13 @@ class OutdoorState {
 
 /// Business logic notifier for the Outdoor screen.
 class OutdoorNotifier extends Notifier<OutdoorState> {
-  static const String _baseUrl = 'http://192.168.0.233:8000/api/indoor';
+  static String get _baseUrl {
+    final envUrl = (dotenv.env['BASE_URL'] ?? '').trim().replaceAll(
+      RegExp(r'/+$'),
+      '',
+    );
+    return '$envUrl/api/indoor';
+  }
 
   @override
   OutdoorState build() {

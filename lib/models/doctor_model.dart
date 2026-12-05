@@ -1,3 +1,5 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 /// Data model representing a doctor displayed on the Outdoor screen in both English and Bengali.
 class DoctorModel {
   final String id;
@@ -85,7 +87,11 @@ class DoctorModel {
     if (value.startsWith('http://') || value.startsWith('https://')) {
       return value;
     }
+    final baseUrl = (dotenv.env['BASE_URL'] ?? '').trim().replaceAll(
+      RegExp(r'/+$'),
+      '',
+    );
     final path = value.startsWith('/') ? value : '/$value';
-    return 'http://192.168.0.233:8000$path';
+    return '$baseUrl$path';
   }
 }
