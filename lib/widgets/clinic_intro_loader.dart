@@ -75,16 +75,13 @@ class _ClinicIntroLoaderState extends State<ClinicIntroLoader>
       padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final scale = (constraints.maxWidth / 1100).clamp(0.75, 1.8);
+          final wScale = (constraints.maxWidth / 1100).clamp(0.65, 1.6);
+          final hScale = (constraints.maxHeight / 620).clamp(0.65, 1.5);
+          final scale = wScale < hScale ? wScale : hScale;
           return SizedBox(
             width: constraints.maxWidth,
             height: constraints.maxHeight,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.center,
-              child: SizedBox(
-                width: constraints.maxWidth,
-                child: Stack(
+            child: Stack(
                   children: [
                     Positioned(
                       top: 0,
@@ -149,8 +146,6 @@ class _ClinicIntroLoaderState extends State<ClinicIntroLoader>
                     ),
                   ],
                 ),
-              ),
-            ),
           );
         },
       ),
