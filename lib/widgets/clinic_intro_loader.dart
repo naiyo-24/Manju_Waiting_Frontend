@@ -76,10 +76,14 @@ class _ClinicIntroLoaderState extends State<ClinicIntroLoader>
       child: LayoutBuilder(
         builder: (context, constraints) {
           final scale = (constraints.maxWidth / 1100).clamp(0.75, 1.8);
-          return SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: IntrinsicHeight(
+          return SizedBox(
+            width: constraints.maxWidth,
+            height: constraints.maxHeight,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.center,
+              child: SizedBox(
+                width: constraints.maxWidth,
                 child: Stack(
                   children: [
                     Positioned(
