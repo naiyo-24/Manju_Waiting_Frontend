@@ -1,0 +1,9 @@
+services:
+  manju-waiting-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: manju-waiting-frontend
+    ports:
+      - "5176:5176"
+    restart: unless-stopped
