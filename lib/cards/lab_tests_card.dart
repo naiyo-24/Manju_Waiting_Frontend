@@ -7,7 +7,7 @@ import '../models/clinic_service_model.dart';
 /// with infinite vertical auto-scrolling in English and Bengali.
 class LabTestsCard extends StatefulWidget {
   final List<LabTestModel> labTests;
-  final LabTestModel labTest;
+  final LabTestModel? labTest;
   final bool isBengali;
   final int totalLabTests;
   final int currentIndex;

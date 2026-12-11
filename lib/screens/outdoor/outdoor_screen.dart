@@ -136,9 +136,7 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                       child: ScaleTransition(scale: scale, child: child),
                     );
                   },
-                  child: (_showIntro ||
-                          state.currentDoctor == null ||
-                          state.currentLabTest == null)
+                  child: (_showIntro || state.currentDoctor == null)
                       ? const ClinicIntroLoader(key: ValueKey('intro'))
                       : KeyedSubtree(
                           key: const ValueKey('main'),
@@ -171,7 +169,7 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                             flex: 2,
                             child: LabTestsCard(
                               labTests: state.labTests,
-                              labTest: state.currentLabTest!,
+                              labTest: state.currentLabTest,
                               isBengali: _isSidePanelBengali,
                               totalLabTests: state.labTests.length,
                               currentIndex: state.currentLabTestIndex,
@@ -210,7 +208,7 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                             height: 320,
                             child: LabTestsCard(
                               labTests: state.labTests,
-                              labTest: state.currentLabTest!,
+                              labTest: state.currentLabTest,
                               isBengali: _isSidePanelBengali,
                               totalLabTests: state.labTests.length,
                               currentIndex: state.currentLabTestIndex,
