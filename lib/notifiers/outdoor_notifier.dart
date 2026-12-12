@@ -169,21 +169,25 @@ class OutdoorNotifier extends Notifier<OutdoorState> {
   }
 
   Future<String?> _fetchAdminToken() async {
-    final email = (dotenv.env['ADMIN_EMAIL'] ?? '').trim();
-    final password = (dotenv.env['ADMIN_PASSWORD'] ?? '').trim();
-    if (email.isEmpty || password.isEmpty) return null;
+    try {
+      final email = (dotenv.env['ADMIN_EMAIL'] ?? '').trim();
+      final password = (dotenv.env['ADMIN_PASSWORD'] ?? '').trim();
+      if (email.isEmpty || password.isEmpty) return null;
 
-    final response = await http
-        .post(
-          Uri.parse('$_rootUrl/api/auth/admin-login'),
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({'email': email, 'password': password}),
-        )
-        .timeout(const Duration(seconds: 10));
+      final response = await http
+          .post(
+            Uri.parse('$_rootUrl/api/auth/admin-login'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({'email': email, 'password': password}),
+          )
+          .timeout(const Duration(seconds: 10));
 
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body) as Map<String, dynamic>;
-      return (data['access_token'] ?? data['token'])?.toString();
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body) as Map<String, dynamic>;
+        return (data['access_token'] ?? data['token'])?.toString();
+      }
+    } catch (_) {
+      // Proceed without token if admin-login fails.
     }
     return null;
   }
