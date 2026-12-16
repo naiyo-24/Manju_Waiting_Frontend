@@ -74,7 +74,10 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
                       return SingleChildScrollView(
                         child: Column(
                           children: [
-                            _buildDoctorPortrait(),
+                            SizedBox(
+                              height: 280,
+                              child: _buildDoctorPortrait(),
+                            ),
                             const SizedBox(height: 14),
                             _buildDoctorDetailsPanel(),
                           ],
@@ -161,13 +164,7 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
           Expanded(
             child: Container(
               width: double.infinity,
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFFF8FAFC), Color(0xFFE2E8F0)],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-              ),
+              color: const Color(0xFFF1F5F9),
               child: Center(
                 child: _buildPortraitContent(),
               ),
@@ -176,11 +173,7 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [AppColors.clinicEmerald, AppColors.primaryGreenDark],
-              ),
-            ),
+            color: AppColors.clinicEmerald,
             child: Text(
               widget.isBengali ? widget.doctor.name : widget.doctor.nameEn,
               textAlign: TextAlign.center,

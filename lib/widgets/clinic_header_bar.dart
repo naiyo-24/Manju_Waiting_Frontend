@@ -28,15 +28,7 @@ class _ClinicHeaderBarState extends State<ClinicHeaderBar> {
         vertical: 12,
       ),
       decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Color(0xFFF1F8E9),
-            Colors.white,
-            Color(0xFFF1F8E9),
-          ],
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
+        color: Color(0xFFF7FBF4),
         border: Border(
           bottom: BorderSide(color: AppColors.borderLight, width: 1),
         ),
