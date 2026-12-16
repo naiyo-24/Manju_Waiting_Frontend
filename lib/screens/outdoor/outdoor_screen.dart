@@ -98,14 +98,38 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
         )
         .toList();
 
-    final labTestItems = state.labTests
-        .map(
-          (t) => TickerItem(
-            label: _isSidePanelBengali ? t.name : t.nameEn,
-            icon: t.icon,
-          ),
-        )
-        .toList();
+    final labTestItems = state.labTests.isNotEmpty
+        ? state.labTests
+            .map(
+              (t) => TickerItem(
+                label: _isSidePanelBengali ? t.name : t.nameEn,
+                icon: t.icon,
+              ),
+            )
+            .toList()
+        : (_isSidePanelBengali
+                ? const [
+                    'সম্পূর্ণ রক্ত পরীক্ষা',
+                    'মূত্র পরীক্ষা',
+                    'ডায়াবেটিস ও সুগার পরীক্ষা',
+                    'থাইরয়েড পরীক্ষা',
+                    'হরমোন পরীক্ষা',
+                    'কিডনি ফাংশান পরীক্ষা',
+                    'লিভার ফাংশান পরীক্ষা',
+                    'হার্ট / কার্ডিয়াক পরীক্ষা',
+                  ]
+                : const [
+                    'Complete Blood Tests',
+                    'Urinalysis Tests',
+                    'Diabetes & Sugar tests',
+                    'Thyroid Tests',
+                    'Hormone Tests',
+                    'Kidney Function Tests',
+                    'Liver Function Tests',
+                    'Cardiac Tests',
+                  ])
+            .map((label) => TickerItem(label: label, icon: Icons.biotech_rounded))
+            .toList();
 
     return Scaffold(
       backgroundColor: const Color(0xFFEAF5EC),

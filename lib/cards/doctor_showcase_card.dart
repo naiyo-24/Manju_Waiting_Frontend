@@ -203,6 +203,7 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
         child: Image.network(
           imageUrl,
           fit: BoxFit.cover,
+          alignment: Alignment.topCenter,
           errorBuilder: (_, _, _) => _buildFallbackAvatar(),
         ),
       );
@@ -260,9 +261,17 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppColors.borderLight),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: SizedBox(
+              width: constraints.maxWidth,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
           Text(
             specialty,
             style: const TextStyle(
@@ -299,8 +308,7 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
-          Expanded(child: _buildDiseaseVisual()),
+          const SizedBox(height: 14),
           const SizedBox(height: 10),
           Container(
             width: double.infinity,
@@ -360,97 +368,49 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
                   ),
                 ),
                 const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      scheduleDay,
-                      style: const TextStyle(
-                        color: AppColors.accentMagentaDark,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        scheduleDay,
+                        style: TextStyle(
+                          color: AppColors.accentMagentaDark,
+                          fontSize: (scheduleDay.contains(',') ||
+                                  scheduleDay.contains('&') ||
+                                  scheduleDay.contains('/') ||
+                                  scheduleDay.contains('-') ||
+                                  scheduleDay.contains('ও') ||
+                                  scheduleDay.length > 14)
+                              ? 13.5
+                              : 20,
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
-                    ),
-                    Text(
-                      scheduleTime,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
+                      Text(
+                        scheduleTime,
+                        style: const TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildDiseaseVisual() {
-    final diseaseUrl = widget.doctor.diseaseImageUrl;
-    return Container(
-      width: double.infinity,
-      constraints: const BoxConstraints(minHeight: 110),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        gradient: const LinearGradient(
-          colors: [AppColors.darkCharcoal, AppColors.clinicEmerald],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        border: Border.all(color: AppColors.borderLight),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: (diseaseUrl != null && diseaseUrl.isNotEmpty)
-          ? Image.network(
-              diseaseUrl,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => _buildDiseaseFallback(),
-            )
-          : _buildDiseaseFallback(),
-    );
-  }
-
-  Widget _buildDiseaseFallback() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.health_and_safety_rounded,
-              color: AppColors.primaryGreenLight,
-              size: 28,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Flexible(
-            child: Text(
-              widget.isBengali
-                  ? widget.doctor.specialty
-                  : widget.doctor.specialtyEn,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
+                ],
               ),
             ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }
+
+
 
   Widget _buildAddressBar() {
     return Container(

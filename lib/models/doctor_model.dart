@@ -87,10 +87,13 @@ class DoctorModel {
     if (value.startsWith('http://') || value.startsWith('https://')) {
       return value;
     }
-    final baseUrl = (dotenv.env['BASE_URL'] ?? '').trim().replaceAll(
+    final envUrl = (dotenv.env['BASE_URL'] ?? '').trim().replaceAll(
       RegExp(r'/+$'),
       '',
     );
+    final baseUrl = envUrl.isNotEmpty
+        ? envUrl
+        : 'https://manjuadminbackend.manjumedicalstores.com';
     final path = value.startsWith('/') ? value : '/$value';
     return '$baseUrl$path';
   }

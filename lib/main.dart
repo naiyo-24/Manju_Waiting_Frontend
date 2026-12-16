@@ -6,7 +6,11 @@ import 'core/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: '.env');
+  try {
+    await dotenv.load(fileName: '.env');
+  } catch (_) {
+    // Fallback to default BASE_URL if .env is not present in the build.
+  }
   runApp(
     const ProviderScope(
       child: MyApp(),
