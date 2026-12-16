@@ -78,10 +78,13 @@ class OutdoorState {
 /// Business logic notifier for the Outdoor screen.
 class OutdoorNotifier extends Notifier<OutdoorState> {
   static String get _rootUrl {
-    return (dotenv.env['BASE_URL'] ?? '').trim().replaceAll(
+    final envUrl = (dotenv.env['BASE_URL'] ?? '').trim().replaceAll(
       RegExp(r'/+$'),
       '',
     );
+    return envUrl.isNotEmpty
+        ? envUrl
+        : 'https://manjuadminbackend.manjumedicalstores.com';
   }
 
   static String get _baseUrl => '$_rootUrl/api/indoor';
