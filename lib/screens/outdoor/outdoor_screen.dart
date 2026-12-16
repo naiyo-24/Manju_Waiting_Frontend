@@ -166,7 +166,13 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                           key: const ValueKey('main'),
                           child: LayoutBuilder(
                             builder: (context, constraints) {
-                    if (constraints.maxWidth >= 900) {
+                              final doctor = state.currentDoctor;
+                              if (doctor == null) {
+                                return const ClinicIntroLoader(
+                                  key: ValueKey('intro-fallback'),
+                                );
+                              }
+                              if (constraints.maxWidth >= 900) {
                       return Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -181,7 +187,7 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                           Expanded(
                             flex: 5,
                             child: DoctorShowcaseCard(
-                              doctor: state.currentDoctor!,
+                              doctor: doctor,
                               isBengali: state.isBengali,
                               totalDoctors: state.doctors.length,
                               currentIndex: state.currentDoctorIndex,
@@ -220,7 +226,7 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                           SizedBox(
                             height: 440,
                             child: DoctorShowcaseCard(
-                              doctor: state.currentDoctor!,
+                              doctor: doctor,
                               isBengali: state.isBengali,
                               totalDoctors: state.doctors.length,
                               currentIndex: state.currentDoctorIndex,

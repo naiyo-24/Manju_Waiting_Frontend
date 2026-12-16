@@ -189,8 +189,10 @@ class OutdoorNotifier extends Notifier<OutdoorState> {
         final data = jsonDecode(response.body) as Map<String, dynamic>;
         return (data['access_token'] ?? data['token'])?.toString();
       }
-    } catch (_) {
+    } catch (e) {
       // Proceed without token if admin-login fails.
+      // ignore: avoid_print
+      print('_fetchAdminToken error: $e');
     }
     return null;
   }
@@ -261,8 +263,10 @@ class OutdoorNotifier extends Notifier<OutdoorState> {
         currentLabTestIndex: safeLabIndex,
         lastSyncedAt: DateTime.now(),
       );
-    } catch (_) {
+    } catch (e, st) {
       // Keep existing data on screen if network fails so TV display never breaks.
+      // ignore: avoid_print
+      print('refreshDoctorsFromBackend error: $e\n$st');
     }
   }
 }
