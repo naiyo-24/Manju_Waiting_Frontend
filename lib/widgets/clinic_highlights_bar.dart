@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/theme/colors.dart';
 
 /// Premium bottom highlights strip placed just above the scrolling lab tests ticker.
@@ -120,7 +119,8 @@ class _ClinicHighlightsBarState extends State<ClinicHighlightsBar> {
           children: [
             Text(
               item.$2,
-              style: GoogleFonts.robotoSlab(
+              style: TextStyle(
+                fontFamily: 'serif',
                 fontSize: 12.5,
                 fontWeight: FontWeight.w800,
                 color: AppColors.clinicEmerald,
@@ -166,7 +166,8 @@ class _ClinicHighlightsBarState extends State<ClinicHighlightsBar> {
           const SizedBox(width: 8),
           Text(
             'Your Health is Our Priority',
-            style: GoogleFonts.robotoSlab(
+            style: TextStyle(
+              fontFamily: 'serif',
               color: Colors.white,
               fontSize: 14,
               fontWeight: FontWeight.w800,

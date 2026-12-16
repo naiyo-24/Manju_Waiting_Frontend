@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/theme/colors.dart';
 
 /// Full-detail clinic intro screen with staggered fade-in animations for every component.
@@ -113,7 +112,8 @@ class _ClinicIntroLoaderState extends State<ClinicIntroLoader>
               return Text(
                 typedText,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.robotoSlab(
+                style: TextStyle(
+                  fontFamily: 'serif',
                   fontSize: 48 * scale,
                   fontWeight: FontWeight.w800,
                   color: AppColors.darkCharcoal,

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/theme/colors.dart';
 
 /// Top clinic branding header bar with live status, clinic title, and phone pill.
@@ -137,7 +136,8 @@ class _ClinicHeaderBarState extends State<ClinicHeaderBar> {
             Text(
               'Manju Medical Stores & Digital Clinic',
               textAlign: TextAlign.center,
-              style: GoogleFonts.robotoSlab(
+              style: TextStyle(
+                fontFamily: 'serif',
                 fontSize: isCompact ? 15 : 22,
                 fontWeight: FontWeight.w800,
                 color: AppColors.clinicEmerald,
