@@ -85,7 +85,7 @@ class _ClinicHeaderBarState extends State<ClinicHeaderBar> {
                 'POWERED BY',
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 8,
+                  fontSize: 10,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.8,
                 ),
@@ -94,7 +94,7 @@ class _ClinicHeaderBarState extends State<ClinicHeaderBar> {
                 'Naiyo24 Pvt. Ltd.',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 13,
+                  fontSize: 16,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -130,7 +130,7 @@ class _ClinicHeaderBarState extends State<ClinicHeaderBar> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'serif',
-                fontSize: isCompact ? 15 : 22,
+                fontSize: isCompact ? 17 : 28,
                 fontWeight: FontWeight.w800,
                 color: AppColors.clinicEmerald,
                 letterSpacing: -0.2,
@@ -152,7 +152,7 @@ class _ClinicHeaderBarState extends State<ClinicHeaderBar> {
                 Text(
                   'Digital Clinic • Your Health, Our Priority',
                   style: TextStyle(
-                    fontSize: isCompact ? 10 : 12,
+                    fontSize: isCompact ? 12 : 15,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textSecondary,
                   ),
@@ -196,7 +196,7 @@ class _ClinicHeaderBarState extends State<ClinicHeaderBar> {
                   widget.phone,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13,
+                    fontSize: 16,
                     fontWeight: FontWeight.w800,
                   ),
                 ),

@@ -247,6 +247,8 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
         ? widget.doctor.scheduleTime
         : widget.doctor.scheduleTimeEn;
 
+    final isCompact = qualifications.length > 2 || specialty.length > 35;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -254,44 +256,37 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppColors.borderLight),
       ),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          return FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: SizedBox(
-              width: constraints.maxWidth,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           Text(
             specialty,
-            style: const TextStyle(
-              fontSize: 16,
+            style: TextStyle(
+              fontSize: isCompact ? 22 : 34,
               fontWeight: FontWeight.w800,
               color: AppColors.clinicEmerald,
               height: 1.3,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           ...qualifications.map(
             (q) => Padding(
-              padding: const EdgeInsets.only(bottom: 6),
+              padding: const EdgeInsets.only(bottom: 8),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.check_circle_rounded,
-                    size: 16,
+                    size: isCompact ? 17 : 22,
                     color: AppColors.primaryGreenDark,
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       q,
-                      style: const TextStyle(
-                        fontSize: 13.5,
+                      style: TextStyle(
+                        fontSize: isCompact ? 15 : 20,
                         fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
                       ),
@@ -301,11 +296,10 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
               ),
             ),
           ),
-          const SizedBox(height: 14),
-          const SizedBox(height: 10),
+          const SizedBox(height: 16),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [AppColors.accentMagenta, AppColors.accentMagentaDark],
@@ -322,13 +316,13 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 16),
-                const SizedBox(width: 6),
+                const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 20),
+                const SizedBox(width: 8),
                 Text(
                   experience,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 14,
+                    fontSize: 18,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -375,16 +369,16 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
                                   scheduleDay.contains('-') ||
                                   scheduleDay.contains('ও') ||
                                   scheduleDay.length > 14)
-                              ? 13.5
-                              : 20,
+                              ? (isCompact ? 14 : 17)
+                              : (isCompact ? 20 : 26),
                           fontWeight: FontWeight.w900,
                         ),
                       ),
                       Text(
                         scheduleTime,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textPrimary,
-                          fontSize: 13,
+                          fontSize: isCompact ? 16 : 22,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -394,11 +388,7 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
               ],
             ),
           ),
-                ],
-              ),
-            ),
-          );
-        },
+        ],
       ),
     );
   }
@@ -426,7 +416,7 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
           const Icon(
             Icons.location_on_rounded,
             color: AppColors.accentMagenta,
-            size: 16,
+            size: 20,
           ),
           const SizedBox(width: 6),
           Flexible(
@@ -437,7 +427,7 @@ class _DoctorShowcaseCardState extends State<DoctorShowcaseCard> {
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 color: AppColors.clinicEmerald,
-                fontSize: 13,
+                fontSize: 16,
                 fontWeight: FontWeight.w800,
               ),
             ),

@@ -121,7 +121,7 @@ class _ClinicHighlightsBarState extends State<ClinicHighlightsBar> {
               item.$2,
               style: TextStyle(
                 fontFamily: 'serif',
-                fontSize: 12.5,
+                fontSize: 16,
                 fontWeight: FontWeight.w800,
                 color: AppColors.clinicEmerald,
                 height: 1.15,
@@ -130,7 +130,7 @@ class _ClinicHighlightsBarState extends State<ClinicHighlightsBar> {
             Text(
               item.$3,
               style: const TextStyle(
-                fontSize: 11,
+                fontSize: 13.5,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textSecondary,
                 height: 1.15,
@@ -161,7 +161,7 @@ class _ClinicHighlightsBarState extends State<ClinicHighlightsBar> {
           const Icon(
             Icons.health_and_safety_rounded,
             color: AppColors.primaryGreenLight,
-            size: 20,
+            size: 24,
           ),
           const SizedBox(width: 8),
           Text(
@@ -169,7 +169,7 @@ class _ClinicHighlightsBarState extends State<ClinicHighlightsBar> {
             style: TextStyle(
               fontFamily: 'serif',
               color: Colors.white,
-              fontSize: 14,
+              fontSize: 17,
               fontWeight: FontWeight.w800,
               fontStyle: FontStyle.italic,
             ),

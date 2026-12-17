@@ -1,8 +1,12 @@
+import 'dart:ui_web' as ui_web;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
+import 'package:web/web.dart' as web;
 import '../core/theme/colors.dart';
 
 /// Right-side card that auto-plays and loops a clinic video.
+/// Uses a native HTML5 <video> element on Web for reliable TV browser playback.
 class VideoShowcaseCard extends StatefulWidget {
   final String? videoUrl;
   final String? assetPath;
@@ -20,17 +24,49 @@ class VideoShowcaseCard extends StatefulWidget {
 class _VideoShowcaseCardState extends State<VideoShowcaseCard> {
   VideoPlayerController? _controller;
   bool _hasError = false;
+  late final String _webViewType;
 
   @override
   void initState() {
     super.initState();
-    _initVideo();
+    _webViewType = 'clinic-video-${identityHashCode(this)}';
+    if (kIsWeb) {
+      _registerWebVideo();
+    } else {
+      _initVideo();
+    }
+  }
+
+  void _registerWebVideo() {
+    final asset = widget.assetPath?.trim();
+    final url = widget.videoUrl?.trim();
+    final src = (asset != null && asset.isNotEmpty)
+        ? 'assets/$asset'
+        : (url ?? '');
+
+    ui_web.platformViewRegistry.registerViewFactory(_webViewType, (int viewId) {
+      final video = web.HTMLVideoElement()
+        ..src = src
+        ..autoplay = true
+        ..loop = true
+        ..muted = true
+        ..playsInline = true
+        ..controls = false
+        ..style.width = '100%'
+        ..style.height = '100%'
+        ..style.objectFit = 'cover'
+        ..style.border = 'none';
+      video.play();
+      return video;
+    });
   }
 
   @override
   void didUpdateWidget(covariant VideoShowcaseCard oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.videoUrl != widget.videoUrl) {
+    if (!kIsWeb &&
+        (oldWidget.videoUrl != widget.videoUrl ||
+            oldWidget.assetPath != widget.assetPath)) {
       _disposeController();
       _initVideo();
     }
@@ -52,7 +88,7 @@ class _VideoShowcaseCardState extends State<VideoShowcaseCard> {
     try {
       await controller.initialize();
       await controller.setLooping(true);
-      await controller.setVolume(0); // Muted for browser autoplay policy
+      await controller.setVolume(0);
       await controller.play();
       if (mounted) setState(() {});
     } catch (_) {
@@ -73,10 +109,6 @@ class _VideoShowcaseCardState extends State<VideoShowcaseCard> {
 
   @override
   Widget build(BuildContext context) {
-    final controller = _controller;
-    final isReady =
-        controller != null && controller.value.isInitialized && !_hasError;
-
     return Container(
       decoration: BoxDecoration(
         color: Colors.black,
@@ -94,18 +126,30 @@ class _VideoShowcaseCardState extends State<VideoShowcaseCard> {
         ],
       ),
       clipBehavior: Clip.antiAlias,
-      child: isReady
-          ? SizedBox.expand(
-              child: FittedBox(
-                fit: BoxFit.cover,
-                child: SizedBox(
-                  width: controller.value.size.width,
-                  height: controller.value.size.height,
-                  child: VideoPlayer(controller),
-                ),
-              ),
-            )
-          : _buildPlaceholder(),
+      child: kIsWeb
+          ? HtmlElementView(viewType: _webViewType)
+          : _buildNativePlayer(),
+    );
+  }
+
+  Widget _buildNativePlayer() {
+    final controller = _controller;
+    final isReady =
+        controller != null && controller.value.isInitialized && !_hasError;
+
+    if (!isReady) {
+      return _buildPlaceholder();
+    }
+
+    return SizedBox.expand(
+      child: FittedBox(
+        fit: BoxFit.cover,
+        child: SizedBox(
+          width: controller.value.size.width,
+          height: controller.value.size.height,
+          child: VideoPlayer(controller),
+        ),
+      ),
     );
   }
 
