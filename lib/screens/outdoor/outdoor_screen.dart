@@ -1,9 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../cards/departments_card.dart';
 import '../../cards/doctor_showcase_card.dart';
-import '../../cards/lab_tests_card.dart';
+import '../../cards/video_showcase_card.dart';
 import '../../core/theme/colors.dart';
 import '../../providers/outdoor_provider.dart';
 import '../../widgets/clinic_header_bar.dart';
@@ -177,14 +176,6 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Expanded(
-                            flex: 2,
-                            child: DepartmentsCard(
-                              categories: state.categories,
-                              isBengali: _isSidePanelBengali,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
                             flex: 5,
                             child: DoctorShowcaseCard(
                               doctor: doctor,
@@ -195,17 +186,10 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                             ),
                           ),
                           const SizedBox(width: 12),
-                          Expanded(
-                            flex: 2,
-                            child: LabTestsCard(
-                              labTests: state.labTests,
-                              labTest: state.currentLabTest,
-                              isBengali: _isSidePanelBengali,
-                              totalLabTests: state.labTests.length,
-                              currentIndex: state.currentLabTestIndex,
-                              onSelectLabTest: notifier.selectLabTest,
-                              website: state.clinicWebsite,
-                              onVisitTap: () {},
+                          const Expanded(
+                            flex: 5,
+                            child: VideoShowcaseCard(
+                              assetPath: 'assets/promo.mp4',
                             ),
                           ),
                         ],
@@ -215,14 +199,6 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                     return SingleChildScrollView(
                       child: Column(
                         children: [
-                          SizedBox(
-                            height: 280,
-                            child: DepartmentsCard(
-                              categories: state.categories,
-                              isBengali: _isSidePanelBengali,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
                           SizedBox(
                             height: 440,
                             child: DoctorShowcaseCard(
@@ -234,17 +210,10 @@ class _OutdoorScreenState extends ConsumerState<OutdoorScreen> {
                             ),
                           ),
                           const SizedBox(height: 12),
-                          SizedBox(
+                          const SizedBox(
                             height: 320,
-                            child: LabTestsCard(
-                              labTests: state.labTests,
-                              labTest: state.currentLabTest,
-                              isBengali: _isSidePanelBengali,
-                              totalLabTests: state.labTests.length,
-                              currentIndex: state.currentLabTestIndex,
-                              onSelectLabTest: notifier.selectLabTest,
-                              website: state.clinicWebsite,
-                              onVisitTap: () {},
+                            child: VideoShowcaseCard(
+                              assetPath: 'assets/promo.mp4',
                             ),
                           ),
                         ],
